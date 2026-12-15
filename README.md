@@ -53,3 +53,6 @@ Notes
 - `data/state.json` — all progress (auto-saved, daily backups in `data/backups/`, last 14 kept)
 - `data/materials/` — uploaded files
 - **Settings → Backup & data** — export/import a backup file
+
+
+<img width="1917" height="868" alt="image" src="https://github.com/user-attachments/assets/dd68396b-29cc-4a45-9d8c-adb87fcf2504" />
