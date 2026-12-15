@@ -7,7 +7,7 @@
   // The whole app is served by the Worker first so every page sits behind the login.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "d1_databases": [
-    { "binding": "DB", "database_name": "studybuddy", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "studybuddy", "database_id": "588c7b15-77da-4d10-aa46-e7e257037700", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
     { "binding": "FILES", "bucket_name": "studybuddy-files" }
