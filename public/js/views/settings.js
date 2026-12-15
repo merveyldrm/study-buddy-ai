@@ -10,7 +10,7 @@ export function render(root, { query }) {
   if (query?.get('tab')) { ui.tab = query.get('tab'); history.replaceState(null, '', '#/settings'); }
   const s = store.state;
   root.innerHTML = `
-    <div class="page-head"><div><h1>Settings</h1><div class="sub">Personalise StatStudy, edit your syllabus and manage your data.</div></div></div>
+    <div class="page-head"><div><h1>Settings</h1><div class="sub">Personalise StudyBuddy, edit your syllabus and manage your data.</div></div></div>
     <div class="tabs">${[['general', 'settings', 'General'], ['syllabus', 'book', 'Syllabus'], ['questions', 'quiz', 'Question bank'], ['data', 'download', 'Backup & data']].map(([k, ic, l]) => `<button data-tab="${k}" class="${ui.tab === k ? 'on' : ''}">${icon(ic, 15)} ${l}</button>`).join('')}</div>
     <div id="tb"></div>`;
   root.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { ui.tab = b.dataset.tab; render(root, {}); }));
@@ -169,13 +169,13 @@ function data(el) {
       <button class="btn danger" id="reset-all">Reset everything</button></div></div>`;
   $('#export', el).onclick = () => {
     const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `statstudy-backup-${todayISO()}.json`; a.click();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `studybuddy-backup-${todayISO()}.json`; a.click();
   };
   $('#import', el).onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
     try {
       const j = JSON.parse(await f.text());
-      if (!j.topics || !j.settings) throw new Error('Not a StatStudy backup');
+      if (!j.topics || !j.settings) throw new Error('Not a StudyBuddy backup');
       if (!(await confirmDialog('Replace all current progress with this backup?', { ok: 'Import' }))) return;
       replaceState(j); toast('Backup imported', 'good');
     } catch (err) { toast(`Import failed: ${err.message}`, 'bad'); }

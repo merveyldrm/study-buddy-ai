@@ -66,7 +66,7 @@ function isDark() {
 function toggleTheme() {
   const next = isDark() ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('statstudy-theme', next); } catch {}
+  try { localStorage.setItem('studybuddy-theme', next); } catch {}
   route();
 }
 
@@ -135,7 +135,7 @@ export function startTimer(topicId) {
     if (remaining <= 0) {
       stopTimer(true);
       try { new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=').play(); } catch {}
-      if ('Notification' in window && Notification.permission === 'granted') new Notification('StatStudy', { body: 'Focus session complete — take a 5 minute break!' });
+      if ('Notification' in window && Notification.permission === 'granted') new Notification('StudyBuddy', { body: 'Focus session complete — take a 5 minute break!' });
     }
   }, 500);
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
@@ -159,12 +159,12 @@ window.__startTimer = startTimer;
   await loadState();
   subscribe(rerender);
   window.addEventListener('hashchange', route);
-  window.addEventListener('statstudy-nav', () => renderNav(current?.nav));
+  window.addEventListener('studybuddy-nav', () => renderNav(current?.nav));
   route();
   renderTimer();
   // Re-check for a new day (streaks, today's tasks) if the tab is left open overnight.
   let day = todayISO();
   setInterval(() => { if (todayISO() !== day) { day = todayISO(); rerender(); } }, 60000);
   const ne = nextExam();
-  if (ne) document.title = `StatStudy — ${ne.name}`;
+  if (ne) document.title = `StudyBuddy — ${ne.name}`;
 })();

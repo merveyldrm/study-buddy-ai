@@ -1,4 +1,4 @@
-// One-command Cloudflare setup & deploy for StatStudy:  npm run cf:setup
+// One-command Cloudflare setup & deploy for StudyBuddy:  npm run cf:setup
 // Safe to re-run: it reuses the database/bucket if they already exist.
 const { spawnSync } = require('child_process');
 const fs = require('fs');
@@ -8,8 +8,8 @@ const readline = require('readline');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = path.join(ROOT, 'wrangler.jsonc');
-const DB_NAME = 'statstudy';
-const BUCKET = 'statstudy-files';
+const DB_NAME = 'studybuddy';
+const BUCKET = 'studybuddy-files';
 
 const c = { b: (s) => `\x1b[1m${s}\x1b[0m`, g: (s) => `\x1b[32m${s}\x1b[0m`, y: (s) => `\x1b[33m${s}\x1b[0m`, r: (s) => `\x1b[31m${s}\x1b[0m` };
 const step = (s) => console.log(`\n${c.b('▸ ' + s)}`);
@@ -23,7 +23,7 @@ function wrangler(args, { input, inherit = false, allowFail = false } = {}) {
 const ask = (q) => new Promise((resolve) => { const rl = readline.createInterface({ input: process.stdin, output: process.stdout }); rl.question(q, (a) => { rl.close(); resolve(a.trim()); }); });
 
 (async () => {
-  console.log(c.b('\nStatStudy → Cloudflare setup\n'));
+  console.log(c.b('\nStudyBuddy → Cloudflare setup\n'));
 
   step('Checking your Cloudflare login');
   let who = wrangler(['whoami'], { allowFail: true });
@@ -77,8 +77,8 @@ const ask = (q) => new Promise((resolve) => { const rl = readline.createInterfac
     wrangler(['secret', 'put', 'SESSION_SECRET'], { input: crypto.randomBytes(32).toString('hex') + '\n' });
     console.log(c.g('Session signing key created.'));
   }
-  if (!secrets.includes('APP_PASSWORD') || (await ask('Change your StatStudy password? (y/N) ')).toLowerCase() === 'y') {
-    console.log('Choose the password you will use to sign in to StatStudy (at least 10 characters; typing is hidden):');
+  if (!secrets.includes('APP_PASSWORD') || (await ask('Change your StudyBuddy password? (y/N) ')).toLowerCase() === 'y') {
+    console.log('Choose the password you will use to sign in to StudyBuddy (at least 10 characters; typing is hidden):');
     wrangler(['secret', 'put', 'APP_PASSWORD'], { inherit: true });
   }
 
@@ -89,7 +89,7 @@ const ask = (q) => new Promise((resolve) => { const rl = readline.createInterfac
   if (fs.existsSync(localState) || localFiles.length || localPacks.length) {
     const remote = wrangler(['d1', 'execute', DB_NAME, '--remote', '--json', '--command', '"SELECT COUNT(*) AS n FROM state"'], { allowFail: true }).out;
     const remoteEmpty = /"n":\s*0/.test(remote);
-    const a = await ask(`\nCopy your local StatStudy data to the cloud (${fs.existsSync(localState) ? 'progress' : ''}${localFiles.length ? `, ${localFiles.length} files` : ''}${localPacks.length ? `, ${localPacks.length} question packs` : ''})?${remoteEmpty ? '' : c.y(' The cloud already has progress — it will be REPLACED.')} (y/N) `);
+    const a = await ask(`\nCopy your local StudyBuddy data to the cloud (${fs.existsSync(localState) ? 'progress' : ''}${localFiles.length ? `, ${localFiles.length} files` : ''}${localPacks.length ? `, ${localPacks.length} question packs` : ''})?${remoteEmpty ? '' : c.y(' The cloud already has progress — it will be REPLACED.')} (y/N) `);
     if (a.toLowerCase() === 'y') {
       if (fs.existsSync(localState)) {
         const json = fs.readFileSync(localState, 'utf8');

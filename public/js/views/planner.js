@@ -268,20 +268,20 @@ function exportICS() {
   // group tasks per day into one event with a 9:00 reminder
   const byDay = {};
   for (const t of fut) (byDay[t.date] ||= []).push(t);
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//StatStudy//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${escI(s.settings.course || 'StatStudy')}`];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//StudyBuddy//EN', 'CALSCALE:GREGORIAN', `X-WR-CALNAME:${escI(s.settings.course || 'StudyBuddy')}`];
   for (const [d, ts] of Object.entries(byDay)) {
-    lines.push('BEGIN:VEVENT', `UID:statstudy-${d}@local`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsDate(d)}`, `DTEND;VALUE=DATE:${icsDate(addDays(d, 1))}`,
+    lines.push('BEGIN:VEVENT', `UID:studybuddy-${d}@local`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsDate(d)}`, `DTEND;VALUE=DATE:${icsDate(addDays(d, 1))}`,
       `SUMMARY:${escI(`📚 Study: ${ts.length} session${ts.length > 1 ? 's' : ''}`)}`, `DESCRIPTION:${escI(ts.map((t) => `• ${t.title}`).join('\n'))}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Study reminder', 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT');
   }
   for (const e of s.exams.filter((x) => x.date >= today)) {
-    lines.push('BEGIN:VEVENT', `UID:statstudy-exam-${e.id}@local`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsDate(e.date)}`, `DTEND;VALUE=DATE:${icsDate(addDays(e.date, 1))}`,
+    lines.push('BEGIN:VEVENT', `UID:studybuddy-exam-${e.id}@local`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsDate(e.date)}`, `DTEND;VALUE=DATE:${icsDate(addDays(e.date, 1))}`,
       `SUMMARY:${escI(`🎯 ${e.name}`)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Exam in 3 days', 'TRIGGER:-P3D', 'END:VALARM', 'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'statstudy-plan.ics'; a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'studybuddy-plan.ics'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast('Calendar file downloaded — open it to add reminders to your calendar', 'good');
 }

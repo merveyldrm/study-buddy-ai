@@ -1,4 +1,4 @@
--- StatStudy: all progress is one JSON document (row id = 1).
+-- StudyBuddy: all progress is one JSON document (row id = 1).
 CREATE TABLE IF NOT EXISTS state (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   data TEXT NOT NULL,

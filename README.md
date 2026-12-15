@@ -1,4 +1,4 @@
-# StatStudy — Statistical Theory study platform
+# StudyBuddy — Statistical Theory study platform
 
 A local, private study platform: your slides, notes, quiz history and plan stay on this computer in the `data/` folder.
 
@@ -34,8 +34,8 @@ The same app runs on Cloudflare's free tier as a Worker: progress in **D1**, sli
    npm run cf:setup
    ```
    It logs you in to Cloudflare (browser), creates the database and storage, deploys, asks you to choose your
-   StatStudy password, and offers to copy your local progress and files up. It prints your address,
-   e.g. `https://statstudy.<your-name>.workers.dev`.
+   StudyBuddy password, and offers to copy your local progress and files up. It prints your address,
+   e.g. `https://studybuddy.<your-name>.workers.dev`.
 2. If it says R2 isn't enabled: in the Cloudflare dashboard open **R2 Object Storage** and enable it
    (free up to 10 GB, Cloudflare requires a card on file), then run `npm run cf:setup` again.
 3. After changing the code later: `npm run deploy`.
@@ -45,7 +45,7 @@ Notes
 - Use it on several devices — saves are versioned and merged, and tabs refresh when you come back to them.
 - Daily progress backups are kept in R2 under `backups/`.
 - Test the cloud version locally: create `.dev.vars` with `APP_PASSWORD=...` and `SESSION_SECRET=<random>`, run
-  `npx wrangler d1 migrations apply statstudy --local`, then `npm run dev`.
+  `npx wrangler d1 migrations apply studybuddy --local`, then `npm run dev`.
 - Requires Node.js ≥ 22.12 (Wrangler is pinned to 4.172.1 to work with Node 22.17).
 
 ## Your data (local version)

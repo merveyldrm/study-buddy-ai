@@ -1,16 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "statstudy",
+  "name": "studybuddy",
   "main": "worker/index.js",
   "compatibility_date": "2025-10-01",
   "build": { "command": "node scripts/copy-katex.js" },
   // The whole app is served by the Worker first so every page sits behind the login.
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "d1_databases": [
-    { "binding": "DB", "database_name": "statstudy", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "studybuddy", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "migrations" }
   ],
   "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "statstudy-files" }
+    { "binding": "FILES", "bucket_name": "studybuddy-files" }
   ],
   "observability": { "enabled": true }
 }

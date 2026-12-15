@@ -107,7 +107,7 @@ export function render(root) {
           <div class="card-head"><h2>${icon('alert', 18)} Exam focus</h2><a class="btn sm ghost" href="#/exams">Exams ${icon('right', 14)}</a></div>
           ${!hasExamData() && !s.topics.some((t) => t.starred) ? `
             <div class="reminder info"><div class="ico">${icon('info', 16)}</div><div class="grow"><b>Add your previous exams</b>
-            <span class="muted small">Enter past exam questions with their topics and points. StatStudy will then remind you which topics matter most and track your readiness for them.</span>
+            <span class="muted small">Enter past exam questions with their topics and points. StudyBuddy will then remind you which topics matter most and track your readiness for them.</span>
             <div style="margin-top:8px"><a class="btn sm primary" href="#/exams">${icon('plus', 14)} Add a past exam</a></div></div></div>`
             : reminders.length ? `<div class="stack s8">${reminders.map(reminderCard).join('')}</div>`
             : `<div class="reminder good"><div class="ico">${icon('trophy', 16)}</div><div class="grow"><b>You're on top of the high-priority topics</b><span class="muted small">Keep reviewing to stay sharp.</span></div></div>`}

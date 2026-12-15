@@ -110,7 +110,7 @@ export function render(root) {
   const readCount = s.materials.filter((m) => m.read).length;
 
   root.innerHTML = `
-    <div class="page-head"><div><h1>Materials</h1><div class="sub">${s.materials.length} files · ${readCount} read · stored privately on your StatStudy server</div></div></div>
+    <div class="page-head"><div><h1>Materials</h1><div class="sub">${s.materials.length} files · ${readCount} read · stored privately on your StudyBuddy server</div></div></div>
     <label class="dropzone" id="dz" style="margin-bottom:16px"><input type="file" multiple hidden id="file">
       <div class="row" style="justify-content:center">${icon('upload', 22)} <b>Drop your lecture slides, notes and past exams here</b> or click to browse</div>
       <div class="small faint" style="margin-top:4px">Files are auto-tagged to topics by their filename (e.g. "Week5_MLE.pdf" → Maximum Likelihood). PDFs open right inside the app.</div></label>

@@ -1,4 +1,4 @@
-// StatStudy local server — zero dependencies (Node >= 18).
+// StudyBuddy local server — zero dependencies (Node >= 18).
 // Stores everything on your disk under ./data so nothing leaves your machine.
 const http = require('http');
 const fs = require('fs');
@@ -188,5 +188,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`\n  StatStudy is running →  http://localhost:${PORT}\n  Data folder: ${DATA}\n  Press Ctrl+C to stop.\n`);
+  console.log(`\n  StudyBuddy is running →  http://localhost:${PORT}\n  Data folder: ${DATA}\n  Press Ctrl+C to stop.\n`);
 });

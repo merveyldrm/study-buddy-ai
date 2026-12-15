@@ -325,5 +325,5 @@ function renderResults() {
     renderQuestion();
   });
   // refresh nav badge (due count) without re-rendering this view
-  window.dispatchEvent(new Event('statstudy-nav'));
+  window.dispatchEvent(new Event('studybuddy-nav'));
 }

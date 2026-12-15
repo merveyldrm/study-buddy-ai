@@ -41,7 +41,7 @@ export function render(root) {
             <div class="grow"><div class="title">${esc(e.name)}</div><div class="meta">${e.items.length} questions · ${pts} points · ${new Set(e.items.map((i) => i.topicId)).size} topics${mat ? ' · <a href="#" data-open="' + mat.id + '">open file</a>' : ''}</div></div>
             <button class="btn sm ghost icon" data-edit-past="${e.id}" title="Edit">${icon('edit', 15)}</button>
             <button class="btn sm ghost icon" data-del-past="${e.id}" title="Delete">${icon('trash', 15)}</button></div>`;
-        }).join('')}</div>` : `<div class="empty"><div class="ico">${icon('file', 22)}</div>Enter past exam papers: for each question, pick its topic and points. That's all StatStudy needs to tell you what's important.</div>`}
+        }).join('')}</div>` : `<div class="empty"><div class="ico">${icon('file', 22)}</div>Enter past exam papers: for each question, pick its topic and points. That's all StudyBuddy needs to tell you what's important.</div>`}
       </div>
     </div>
 

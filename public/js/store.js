@@ -2,7 +2,7 @@
 import { UNITS, TOPICS } from './data/curriculum.js';
 import { todayISO, uid, toast } from './ui.js';
 
-const LS_KEY = 'statstudy-state-backup';
+const LS_KEY = 'studybuddy-state-backup';
 const listeners = new Set();
 export const store = { state: null, packs: [], serverOk: true };
 
@@ -97,7 +97,7 @@ export async function loadState() {
     store.baseJson = data ? JSON.stringify(data) : null;
   } catch (e) {
     store.serverOk = false;
-    try { s = JSON.parse(localStorage.getItem(LS_KEY)); } catch {}
+    try { s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem('statstudy-state-backup')); } catch {} // old key from before the rename
   }
   store.state = migrate(s || defaultState());
   if (!s || !store.serverOk) save(true);

@@ -1,4 +1,4 @@
-// StatStudy on Cloudflare Workers.
+// StudyBuddy on Cloudflare Workers.
 // - Static app served from ./public (Workers Static Assets, run_worker_first so everything is behind the login)
 // - Progress (one JSON document) in D1, uploaded files + daily backups + question packs in R2
 // - Single-user password login (secret APP_PASSWORD) with an HMAC-signed session cookie (secret SESSION_SECRET)
@@ -70,7 +70,7 @@ const sessionCookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; 
 function loginPage({ error = '', next = '/' } = {}) {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StatStudy — Sign in</title><meta name="robots" content="noindex">
+<title>StudyBuddy — Sign in</title><meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:#f6f6f8;color:#191919}
 @media (prefers-color-scheme:dark){body{background:#0b0b0d;color:#efefef}.card{background:#17171a!important;border-color:#2a2a30!important}input{background:#1f1f23!important;color:#efefef;border-color:#3a3a42!important}}
@@ -81,7 +81,7 @@ input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #d2d2db;f
 button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#5b5bd6;color:#fff;font:inherit;font-weight:600;cursor:pointer}button:hover{background:#4a4ac4}
 .err{background:#fdeaea;color:#dc3c3d;padding:9px 12px;border-radius:9px;margin-bottom:12px;font-size:14px}
 </style></head><body><form class="card" method="post" action="/login">
-<div class="mark">Σ</div><h1>StatStudy</h1><p>Sign in to continue studying.</p>
+<div class="mark">Σ</div><h1>StudyBuddy</h1><p>Sign in to continue studying.</p>
 ${error ? `<div class="err">${esc(error)}</div>` : ''}
 <input type="password" name="password" placeholder="Password" autocomplete="current-password" autofocus required>
 <input type="hidden" name="next" value="${esc(next)}">
@@ -217,7 +217,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!env.SESSION_SECRET || !env.APP_PASSWORD) {
-      return new Response('StatStudy is not configured yet: set the APP_PASSWORD and SESSION_SECRET secrets (see DEPLOY.md).', { status: 500 });
+      return new Response('StudyBuddy is not configured yet: set the APP_PASSWORD and SESSION_SECRET secrets (see README.md → Put it online).', { status: 500 });
     }
     if (url.pathname === '/login') return handleLogin(req, env);
     if (url.pathname === '/logout') return new Response(null, { status: 303, headers: { Location: '/login', 'Set-Cookie': sessionCookie('', 0) } });
