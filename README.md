@@ -1,4 +1,4 @@
-# StudyBuddy — Statistical Theory study platform
+# StudyBuddy — study platform
 
 A local, private study platform: your slides, notes, quiz history and plan stay on this computer in the `data/` folder.
 

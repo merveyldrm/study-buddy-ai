@@ -10,7 +10,7 @@ export function defaultState() {
   return {
     version: 1,
     createdAt: new Date().toISOString(),
-    settings: { name: '', course: 'Statistical Theory', quizLength: 10, showBuiltin: true, dailyGoalMin: 60 },
+    settings: { name: '', course: 'Course Name', quizLength: 10, showBuiltin: true, dailyGoalMin: 60 },
     units: UNITS.map((u) => ({ ...u })),
     topics: TOPICS.map((t, i) => ({
       id: t.id, unit: t.unit, title: t.title, order: i, builtin: true,
@@ -37,6 +37,7 @@ function migrate(s) {
   const d = defaultState();
   for (const k of Object.keys(d)) if (s[k] === undefined) s[k] = d[k];
   s.settings = { ...d.settings, ...s.settings };
+  if (s.settings.course === 'Statistical Theory') s.settings.course = d.settings.course; // old default
   s.planSettings = { ...d.planSettings, ...s.planSettings };
   return s;
 }

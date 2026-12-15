@@ -56,7 +56,7 @@ function renderNav(active) {
     return `<a href="#/${id}" class="${active === id ? 'active' : ''}">${icon(ic)}<span>${label}</span>${badge}</a>`;
   }).join('') + `<a href="#" id="theme-toggle" title="Toggle dark mode">${icon(isDark() ? 'sun' : 'moon')}<span>${isDark() ? 'Light mode' : 'Dark mode'}</span></a>`;
   document.getElementById('theme-toggle').onclick = (e) => { e.preventDefault(); toggleTheme(); };
-  document.getElementById('course-name').textContent = store.state.settings.course || 'Statistical Theory';
+  document.getElementById('course-name').textContent = store.state.settings.course || 'Course Name';
 }
 
 function isDark() {

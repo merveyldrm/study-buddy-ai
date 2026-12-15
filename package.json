@@ -9,7 +9,7 @@
     "cf:setup": "node scripts/setup-cloudflare.js"
   },
   "license": "ISC",
-  "description": "Local study platform for statistical theory",
+  "description": "Local study platform",
   "dependencies": {
     "katex": "^0.19.1"
   },

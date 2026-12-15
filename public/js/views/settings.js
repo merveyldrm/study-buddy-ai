@@ -28,7 +28,7 @@ function general(el) {
     </div>
     <button class="btn primary" id="save">Save</button></div>`;
   $('#save', el).onclick = () => {
-    update((st) => { st.settings.name = $('#name', el).value.trim(); st.settings.course = $('#course', el).value.trim() || 'Statistical Theory'; st.settings.quizLength = Number($('#ql', el).value); st.settings.dailyGoalMin = Math.max(10, Number($('#goal', el).value) || 60); });
+    update((st) => { st.settings.name = $('#name', el).value.trim(); st.settings.course = $('#course', el).value.trim() || 'Course Name'; st.settings.quizLength = Number($('#ql', el).value); st.settings.dailyGoalMin = Math.max(10, Number($('#goal', el).value) || 60); });
     toast('Saved', 'good');
   };
 }
